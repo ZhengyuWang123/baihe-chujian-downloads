@@ -56,5 +56,5 @@ jobs:
               assert not any(n.endswith(('.mobileprovision', '.p8', '.p12', '.sqlite')) for n in ipa.namelist())
               print('Native bundle, release version and latest dress preview verified')
           PY
-          printf '%s\n\n%s\n' "百合初见 iPhone $VERSION 离线体验版。"             '这是未签名的 IPA。请打开[安装指南](https://baihe-chujian-download.zhengyuwang.chatgpt.site/)，用 iLoader、自己的 Apple 账户和 USB 数据线安装。' > notes.md
+          printf '%s\n\n%s\n' "百合初见 iPhone $VERSION 离线体验版。"             '这是未签名的 IPA。请打开[安装指南](https://zhengyuwang123.github.io/baihe-chujian-downloads/)，用 iLoader、自己的 Apple 账户和 USB 数据线安装。' > notes.md
           gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --title "百合初见 iPhone $VERSION" --notes-file notes.md "$ipa" SHA256SUMS

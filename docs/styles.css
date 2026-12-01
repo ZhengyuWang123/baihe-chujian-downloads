@@ -1,0 +1,67 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #f5f0e8;
+  background: #10171c;
+  --muted: #c2cac7;
+  --line: #414b4a;
+  --accent: #e8f4d5;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.65; }
+a { color: inherit; text-underline-offset: .24em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #e8f4d5; outline-offset: 4px; border-radius: 3px; }
+img { display: block; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.32; }
+.wrap { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
+.top { min-height: 4.45rem; padding-top: env(safe-area-inset-top); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.top a { padding-block: .65rem; text-decoration: none; }
+.top a:last-child { color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 650; letter-spacing: .09em; }
+.brand img { border-radius: .58rem; }
+.hero { border: 1px solid var(--line); border-radius: 1.2rem; overflow: hidden; background: #1b292d; }
+.hero-top {
+  min-height: clamp(18rem, 52vw, 31rem);
+  display: flex;
+  align-items: end;
+  padding: clamp(1.4rem, 5vw, 3.7rem);
+  background: linear-gradient(0deg, #0e171c 3%, #0e171c82 43%, #15252a00 92%), url("media/island.webp") center 45% / cover;
+}
+.platform { color: #e0ead3; font-size: .92rem; font-weight: 590; }
+.platform span { margin-inline: .24rem; }
+h1 { margin-block: .35rem .55rem; font-family: "Songti SC", STSong, "Noto Serif CJK SC", serif; font-size: clamp(2.9rem, 7vw, 5.6rem); font-weight: 600; letter-spacing: .07em; text-wrap: balance; }
+.intro { color: #eff2e9; font-size: clamp(1rem, 2.1vw, 1.2rem); }
+.download { padding: clamp(1.1rem, 4vw, 2.25rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem 2.2rem; }
+.download h2 { font-size: clamp(1.15rem, 3vw, 1.55rem); }
+.download p { margin-top: .45rem; color: var(--muted); }
+.button { display: inline-grid; place-items: center; flex-shrink: 0; min-height: 3rem; padding: .65rem 1.6rem; border: 1px solid transparent; border-radius: .55rem; background: var(--accent); color: #1a281c; font-weight: 750; text-decoration: none; }
+.button:hover { background: #f5fae7; }
+.guide, .help { max-width: 52rem; margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 4.6rem) 0; }
+.guide > header > p { margin-top: .6rem; color: var(--muted); }
+.guide h2, .help h2 { font-family: "Songti SC", STSong, "Noto Serif CJK SC", serif; font-weight: 600; font-size: clamp(1.65rem, 4vw, 2.4rem); }
+.steps { margin-block: 1.6rem 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 1.25rem 0 1.25rem 3.5rem; border-top: 1px solid var(--line); counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; top: 1.27rem; left: 0; display: grid; width: 2.05rem; height: 2.05rem; place-items: center; border: 1px solid #65756a; border-radius: 50%; color: var(--accent); font-variant-numeric: tabular-nums; }
+.steps h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.steps p + p { margin-top: .65rem; }
+.steps p, .help p { color: var(--muted); }
+.text-link { display: inline-block; margin-top: .35rem; padding-block: .32rem; color: var(--accent); }
+.help { padding-top: 2rem; }
+.help h2 { margin-bottom: 1rem; }
+details { padding: .8rem 0; border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { padding-block: .45rem; cursor: pointer; font-weight: 620; }
+details p { margin-top: .4rem; padding-left: 1rem; }
+details .text-link { margin-left: 1rem; }
+.footer { margin-top: 2.9rem; padding-block: 1.2rem max(2rem, env(safe-area-inset-bottom)); color: var(--muted); border-top: 1px solid var(--line); }
+.footer span { margin-inline: .3rem; }
+@media (max-width: 35rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .top { min-height: 3.75rem; }
+  .hero-top { min-height: 19rem; }
+  .download { align-items: stretch; flex-direction: column; }
+  .button { width: 100%; }
+  .steps li { padding-left: 2.9rem; }
+}
