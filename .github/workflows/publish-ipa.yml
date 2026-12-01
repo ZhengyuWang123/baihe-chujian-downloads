@@ -25,7 +25,6 @@ jobs:
         shell: bash
         env:
           VERSION: ${{ inputs.version }}
-          ASSET_URL: ${{ inputs.asset_url }}
           ASSET_SHA256: ${{ inputs.sha256 }}
           AVATAR_SHA256: ${{ inputs.avatar_sha256 }}
           GH_TOKEN: ${{ github.token }}
@@ -34,6 +33,7 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
           [[ "$ASSET_SHA256" =~ ^[a-f0-9]{64}$ ]]
           [[ "$AVATAR_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          ASSET_URL="$(jq -er '.inputs.asset_url' "$GITHUB_EVENT_PATH")"
           case "$ASSET_URL" in
             https://release-assets.githubusercontent.com/*|https://objects.githubusercontent.com/*) ;;
             *) exit 1 ;;
