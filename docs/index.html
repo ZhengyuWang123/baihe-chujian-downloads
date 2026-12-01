@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10171c">
-  <meta name="description" content="百合初见 iPhone 体验版下载，附 iLoader 安装及 iPhone 开发者模式设置步骤。">
+  <meta name="description" content="百合初见 iPhone 测试版。通过 Apple TestFlight 接受邀请并安装。">
   <title>百合初见 · iPhone 下载</title>
   <link rel="icon" href="media/app-icon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -25,61 +25,48 @@
       </div>
       <div class="download">
         <div>
-          <h2>下载 iPhone 安装包</h2>
-          <p>IPA 文件 · 首次安装请准备一台电脑和一根数据线。</p>
+          <h2>通过 TestFlight 安装</h2>
+          <p id="beta-status">百合初见的公开测试邀请尚未开放。</p>
         </div>
-        <a class="button" id="ipa" href="https://github.com/ZhengyuWang123/baihe-chujian-downloads/releases/download/v0.4.10/Baihechujian-unsigned.ipa">下载 IPA</a>
+        <a class="button" id="testflight-app" href="https://apps.apple.com/app/testflight/id899247664">下载 TestFlight</a>
       </div>
     </section>
 
     <section class="guide" id="guide" aria-labelledby="guide-title">
       <header>
-        <h2 id="guide-title">安装到 iPhone</h2>
-        <p>建议在电脑上打开本页完成下载和签名，在手机上查看设置步骤。</p>
+        <h2 id="guide-title">在 iPhone 上安装</h2>
+        <p>邀请开放后，以下步骤都可以在手机上完成。</p>
       </header>
       <ol class="steps">
         <li>
-          <h3>把 IPA 下载到电脑</h3>
-          <p>点击上方「下载 IPA」，保留 <code>.ipa</code> 后缀。如果已经在 iPhone Safari 下载，文件在「文件 → 下载项」，把它发到自己的电脑再继续。</p>
+          <h3>安装苹果的 TestFlight</h3>
+          <p>点上方「下载 TestFlight」，在 App Store 获取并安装 TestFlight。</p>
         </li>
         <li>
-          <h3>用 iLoader 安装</h3>
-          <p>在电脑上打开 iLoader。用数据线连接并解锁 iPhone。手机询问是否信任电脑时，点「信任」并输入手机密码。</p>
-          <p>在 iLoader 内用你自己的 Apple 账户登录。选中 iPhone，点击 <strong>Import IPA</strong>，选择刚下载的文件，然后点击 <strong>Sideload</strong> 或 <strong>Install</strong>。等到安装完成。</p>
-          <a class="text-link" href="https://iloader.app/#download">iLoader 官方下载</a>
+          <h3>打开百合初见的测试邀请</h3>
+          <p>在 iPhone 的 Safari 打开公开邀请，或点邮件里的邀请按钮。系统会切换到 TestFlight。</p>
         </li>
         <li>
-          <h3>在 iPhone 上完成授权</h3>
-          <p>首次安装时，打开「设置 → 隐私与安全性 → 开发者模式」。开启后按提示重启，解锁后再确认开启。已开启的设备可以跳过这一步。</p>
-          <p>若打开 App 时提示开发者不受信任，进入「设置 → 通用 → VPN 与设备管理」，选择 iLoader 本次签名使用的 Apple 账户，按系统提示信任。系统如要求重启，完成后再打开 App。</p>
-          <a class="text-link" href="https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device">Apple 开发者模式说明</a>
+          <h3>接受邀请并安装</h3>
+          <p>在 TestFlight 里点「接受」，再点「安装」。等待百合初见下载完成。</p>
         </li>
         <li>
           <h3>从桌面打开「百合初见」</h3>
-          <p>找到 App 图标并打开。安装成功后可以拔掉数据线。离线体验版可浏览小岛和本地展品，居民账号、订单和在线试穿需要店铺服务。</p>
+          <p>看到 App 图标后，直接点开体验。以后也可以在 TestFlight 中查看测试版更新。</p>
         </li>
       </ol>
     </section>
 
     <section class="help" aria-labelledby="help-title">
-      <h2 id="help-title">安装遇到问题</h2>
+      <h2 id="help-title">常见问题</h2>
       <details>
-        <summary>iPhone 下载完成了，为什么桌面没有图标？</summary>
-        <p>下载得到的是 IPA 文件。用 iLoader 在电脑上签名并安装后，桌面才会出现 App 图标。</p>
+        <summary>装了 TestFlight，为什么还没有百合初见？</summary>
+        <p>TestFlight 是苹果的测试工具。需要先接受百合初见的邀请，才能安装百合初见。</p>
       </details>
       <details>
-        <summary>找不到开发者模式</summary>
-        <p>连接 iPhone、完成「信任此电脑」并尝试安装后，再回到「隐私与安全性」检查。受管理的设备可能由管理员限制这一选项。</p>
-      </details>
-      <details>
-        <summary>用个人签名安装，几天后打不开了</summary>
-        <p>免费个人签名的描述文件在签发后 7 天到期。用同一 Apple 账户和 iLoader 重新签名安装即可。</p>
-        <a class="text-link" href="https://developer.apple.com/help/account/basics/about-your-developer-account">Apple 账户与个人团队说明</a>
-      </details>
-      <details>
-        <summary>可以只用手机直接安装吗？</summary>
-        <p>当前体验版通过 iLoader 安装。只用 iPhone 点邀请安装，需要有可用的 TestFlight 邀请。本页会在苹果审核通过并开通后提供该入口。</p>
-        <a class="text-link" href="https://developer.apple.com/testflight/">Apple TestFlight 说明</a>
+        <summary>需要在设置里信任开发者吗？</summary>
+        <p>通过 TestFlight 接受邀请即可安装，手机无需开启开发者模式。</p>
+        <a class="text-link" href="https://testflight.apple.com/">Apple TestFlight 使用说明</a>
       </details>
     </section>
   </main>
