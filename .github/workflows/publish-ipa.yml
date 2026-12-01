@@ -1,0 +1,60 @@
+name: Publish verified iPhone package
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        required: true
+        type: string
+      asset_url:
+        required: true
+        type: string
+      sha256:
+        required: true
+        type: string
+      avatar_sha256:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify and upload the IPA
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          ASSET_URL: ${{ inputs.asset_url }}
+          ASSET_SHA256: ${{ inputs.sha256 }}
+          AVATAR_SHA256: ${{ inputs.avatar_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          [[ "$ASSET_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$AVATAR_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          case "$ASSET_URL" in
+            https://release-assets.githubusercontent.com/*|https://objects.githubusercontent.com/*) ;;
+            *) exit 1 ;;
+          esac
+          printf '::add-mask::%s\n' "$ASSET_URL"
+          ipa=Baihechujian-unsigned.ipa
+          curl --fail --silent --retry 2 --max-time 180 -o "$ipa" "$ASSET_URL"
+          printf '%s  %s\n' "$ASSET_SHA256" "$ipa" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          python3 - <<'PY'
+          import hashlib, os, plistlib, zipfile
+          base = 'Payload/App.app/'
+          with zipfile.ZipFile('Baihechujian-unsigned.ipa') as ipa:
+              assert ipa.testzip() is None
+              info = plistlib.loads(ipa.read(base + 'Info.plist'))
+              assert info['CFBundleIdentifier'] == 'studio.littleisland.app'
+              assert info['CFBundleShortVersionString'] == os.environ['VERSION']
+              avatar = ipa.read(base + 'public/media/fitting/garnet-display-avatar.glb')
+              assert hashlib.sha256(avatar).hexdigest() == os.environ['AVATAR_SHA256']
+              assert not any(n.endswith(('.mobileprovision', '.p8', '.p12', '.sqlite')) for n in ipa.namelist())
+              print('Native bundle, release version and latest dress preview verified')
+          PY
+          printf '%s\n\n%s\n' "百合初见 iPhone $VERSION 离线体验版。"             '这是未签名的 IPA。请打开[安装指南](https://baihe-chujian-download.zhengyuwang.chatgpt.site/)，用 iLoader、自己的 Apple 账户和 USB 数据线安装。' > notes.md
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --title "百合初见 iPhone $VERSION" --notes-file notes.md "$ipa" SHA256SUMS
